@@ -2,8 +2,8 @@ import { type ReactNode, useState } from 'react'
 import { num, round, show } from './logic'
 import { back } from './nav'
 
-export function Header({ title, children }: { title: string; children?: ReactNode }) {
-  return <header><button className="icon" onClick={back} aria-label="Wróć">‹</button><h1>{title}</h1>{children}</header>
+export function Header({ title, children, className }: { title: string; children?: ReactNode; className?: string }) {
+  return <header><button className="icon" onClick={back} aria-label="Wróć">‹</button><h1 className={className}>{title}</h1>{children}</header>
 }
 
 type NumProps = { label: string; value: number; onChange: (v: number) => void; className?: string; placeholder?: string }

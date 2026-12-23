@@ -19,6 +19,8 @@ h2 { font-size: 1rem; margin: 22px 2px 8px; }
 
 header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 6px 4px; background: var(--bg); border-bottom: 1px solid var(--line); }
 header h1 { flex: 1; margin: 0; font-size: 1.12rem; }
+.month-title { text-transform: uppercase; }
+.day-title { text-align: center; text-transform: uppercase; }
 .center { text-align: center; }
 .icon { min-width: 48px; padding: 0; font-size: 1.4rem; }
 main { max-width: 640px; margin: auto; padding: 16px 14px 32px; }

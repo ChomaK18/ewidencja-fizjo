@@ -13,7 +13,7 @@ export function MonthScreen({ ym }: { ym: string }) {
     <>
       <header>
         <button className="icon" onClick={() => swap({ s: 'month', ym: shiftMonth(ym, -1) })} aria-label="Poprzedni miesiąc">‹</button>
-        <h1 className="center">{monthName(ym)}</h1>
+        <h1 className="center month-title">{monthName(ym)}</h1>
         <button className="icon" onClick={() => swap({ s: 'month', ym: shiftMonth(ym, 1) })} aria-label="Następny miesiąc">›</button>
         <button className="icon" onClick={() => go({ s: 'settings', ym })} aria-label="Ustawienia">⚙</button>
       </header>

@@ -31,7 +31,7 @@ export function DayScreen({ ym, d }: { ym: string; d: number }) {
   const move = (by: number) => swap({ s: 'day', ym, d: d + by })
   return (
     <>
-      <Header title={`${DOW[weekday(ym, d)]}, ${d}.${pad(m)}.${y}`}>
+      <Header title={`${DOW[weekday(ym, d)]}, ${d}.${pad(m)}.${y}`} className="day-title">
         <button className="text" onClick={undo} disabled={!past.length}>Cofnij</button>
       </Header>
       <main className="with-footer">
