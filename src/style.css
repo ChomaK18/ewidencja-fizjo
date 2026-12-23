@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f5; --card: #fff; --ink: #17211d; --mute: #5b6a63; --line: #dde4e0; --accent: #0b6b50; --on: #fff; --soft: #dff0e9; --warn: #a33a12;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #101614; --card: #1a2220; --ink: #e8efec; --mute: #9dada6; --line: #2c3834; --accent: #5cc9a3; --on: #06281d; --soft: #1d3a30; --warn: #ff9d78; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.45 system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; min-height: 48px; border-radius: 12px; padding: 0 16px; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible, .file:focus-within { outline: 3px solid var(--accent); outline-offset: 1px; }
+input { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 0 12px; }
+small, .hint { color: var(--mute); font-size: .87rem; }
+small { display: block; font-weight: 400; }
+h1 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 1rem; margin: 22px 2px 8px; }
+
+header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 4px; padding: 6px 4px; background: var(--bg); border-bottom: 1px solid var(--line); }
+header h1 { flex: 1; margin: 0; font-size: 1.12rem; }
+.center { text-align: center; }
+.icon { min-width: 48px; padding: 0; font-size: 1.4rem; }
+main { max-width: 640px; margin: auto; padding: 16px 14px 32px; }
+.month, .with-footer { padding-bottom: 160px; }
+.month { padding-top: 10px; }
+footer { position: fixed; inset: auto 0 0; background: var(--card); border-top: 1px solid var(--line); padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+footer > div { max-width: 612px; margin: auto; }
+.between { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+b { font-variant-numeric: tabular-nums; }
+.big { font-size: 1.35rem; }
+
+.buttons { display: flex; gap: 8px; margin-top: 8px; }
+.primary { flex: 1; background: var(--accent); color: var(--on); font-weight: 700; }
+.second { border: 1px solid var(--line); background: var(--card); }
+.wide { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 10px 0; border-radius: 12px; text-decoration: none; cursor: pointer; }
+.file { position: relative; }
+.file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; height: 100%; }
+.text { color: var(--accent); font-weight: 600; }
+.warn, .error { color: var(--warn); }
+.below { margin-top: 28px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 2px 14px; margin-bottom: 12px; }
+.pad { padding: 4px 14px 14px; }
+.line { display: flex; align-items: center; gap: 10px; padding: 8px 0; min-height: 56px; border-top: 1px solid var(--line); }
+.line:first-child { border: 0; }
+.line > span { flex: 1; min-width: 0; }
+.field { display: block; margin: 14px 0; font-weight: 600; }
+.field input { margin: 4px 0; font-weight: 400; }
+.short { width: 104px; text-align: right; }
+.bad { border-color: var(--warn); border-width: 2px; }
+.stepper { display: flex; align-items: center; }
+.stepper button { width: 48px; padding: 0; font-size: 1.5rem; background: var(--soft); }
+.stepper input { width: 60px; padding: 0; text-align: center; border: 0; background: none; font-size: 1.2rem; font-weight: 700; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chips button { background: var(--soft); min-width: 48px; padding: 0 12px; }
+
+.day { display: flex; width: 100%; gap: 12px; align-items: center; text-align: left; min-height: 56px; padding: 8px 12px; margin-bottom: 6px; background: var(--card); border: 1px solid var(--line); }
+.day.off { background: transparent; }
+.day.today { border: 2px solid var(--accent); }
+.num { flex: none; width: 38px; text-align: center; font-weight: 700; font-size: 1.15rem; line-height: 1.1; }
+.num small { font-size: .75rem; }
+.what { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: .93rem; }
+.what.empty { color: var(--mute); }
+.day > b { white-space: nowrap; }
+
+.update { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 16px; background: var(--accent); color: var(--on); }
+.update button { font-weight: 700; text-decoration: underline; }
