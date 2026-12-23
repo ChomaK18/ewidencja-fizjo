@@ -14,7 +14,10 @@ export const NO_RATES: Rates = { B: 0, C: 0, D: 0, E: 0, F: 0, H: 0 }
 export const MONTHS = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień']
 export const DOW = ['nd', 'pn', 'wt', 'śr', 'cz', 'pt', 'sb']
 
-export const round = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
+export const MAX_VALUE = 1_000_000_000
+export const round = (n: number) => Number.isFinite(n) && n >= -MAX_VALUE && n <= MAX_VALUE
+  ? Math.round((n + Number.EPSILON) * 100) / 100
+  : 0
 export const pad = (n: number) => String(n).padStart(2, '0')
 
 // ---- daty; miesiąc zapisujemy jako "RRRR-MM" ----

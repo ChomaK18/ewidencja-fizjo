@@ -50,9 +50,16 @@ export function parseDb(text: string): DB {
 const KEY = 'ewidencja-fizjo'
 const listeners = new Set<() => void>()
 function read(): DB {
-  const text = localStorage.getItem(KEY)
-  if (!text) return emptyDb()
-  try { return parseDb(text) } catch { localStorage.setItem(KEY + '-uszkodzone', text); return emptyDb() }
+  try {
+    const text = localStorage.getItem(KEY)
+    if (!text) return emptyDb()
+    try { return parseDb(text) } catch {
+      try { localStorage.setItem(KEY + '-uszkodzone', text) } catch {}
+      return emptyDb()
+    }
+  } catch {
+    return emptyDb()
+  }
 }
 let db = read()
 addEventListener('storage', e => { if (e.key === KEY) { db = read(); listeners.forEach(f => f()) } })

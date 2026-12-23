@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { byUsage, type Days, holidays, missingDays, notes, num, people, type Rates, shiftMonth, totals } from './logic'
+import { byUsage, type Days, holidays, missingDays, notes, num, people, round, type Rates, shiftMonth, totals } from './logic'
 import { buildXlsx, xlsxName } from './xlsx'
 
 const rates: Rates = { B: 10, C: 20, D: 30, E: 40, F: 50, H: 60 }
@@ -16,6 +16,9 @@ describe('sumy i teksty', () => {
     expect(notes({ groups: [g(3, 1), g(5, 1), g(1, 1, 'pilates')], note: 'L4' })).toBe('2x joga (3 osoby i 5 osób); 1x pilates (1 osoba); L4')
   })
   it('czyta liczby z przecinkiem', () => expect(['1,5', '1 000', '', '-3', 'x'].map(num)).toEqual([1.5, 1000, 0, 0, 0]))
+  it('odrzuca liczby poza rozsądnym zakresem', () => {
+    expect([round(Infinity), round(NaN), round(1_000_000_001), num('1e20')]).toEqual([0, 0, 0, 0])
+  })
   it('ustawia najczęstsze terapie na początku', () => expect(byUsage({ '2026-01': days, '2026-02': { 1: { H: 1 } } })[0]).toBe('H'))
 })
 

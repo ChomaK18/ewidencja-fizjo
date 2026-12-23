@@ -15,7 +15,7 @@ describe('zapis i kopia', () => {
   })
   it('odrzuca obce pliki i błędne wartości', () => {
     for (const t of ['', 'abc', '[]', '{"a":1}']) expect(() => S.parseDb(t)).toThrow('kopia')
-    const db = S.parseDb(JSON.stringify({ ...S.emptyDb(), days: { '2026-02': { 30: { B: 1 }, 1: { B: 'x', C: -1, note: 5 }, 2: { H: 2 } }, zly: { 1: { B: 1 } } } }))
+    const db = S.parseDb(JSON.stringify({ ...S.emptyDb(), days: { '2026-02': { 30: { B: 1 }, 1: { B: 'x', C: -1, note: 5 }, 2: { H: 2, B: 1e20 } }, zly: { 1: { B: 1 } } } }))
     expect(db.days).toEqual({ '2026-02': { 2: { H: 2 } } })
   })
   it('stosuje stawki od wybranego miesiąca', () => {
