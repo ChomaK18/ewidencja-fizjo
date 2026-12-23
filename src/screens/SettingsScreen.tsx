@@ -16,7 +16,10 @@ export function SettingsScreen({ ym }: { ym: string }) {
       <Header title="Ustawienia" />
       <main>
         <Field label="Imię i nazwisko" hint="Trafi do Excela." value={db.name} onChange={e => update({ name: e.target.value })} />
-        <Field label="Adres e-mail odbiorcy" type="email" value={db.email} className={mailOk(db.email.trim()) ? '' : 'bad'} onChange={e => update({ email: e.target.value })} />
+        <Field label="Adresy e-mail odbiorców" inputMode="email" value={db.email}
+          className={mailOk(db.email.trim()) ? '' : 'bad'}
+          hint="Możesz podać kilka, oddzielając je przecinkiem."
+          onChange={e => update({ email: e.target.value })} />
 
         <h2>Stawki od: {monthName(ym)}</h2>
         <RatesCard rates={ratesFor(db, ym)} onChange={(r: Rates) => update(x => ({ rates: { ...x.rates, [ym]: r } }))} />

@@ -56,6 +56,11 @@ export const isEmpty = (d?: Day) => !d || (!COLS.some(c => d[c]) && !d.groups?.l
 export const zl = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' zł'
 export const show = (n?: number) => (n ? String(n).replace('.', ',') : '')
 export const num = (s: string) => { const v = parseFloat(s.replace(/\s/g, '').replace(',', '.')); return isFinite(v) && v > 0 ? round(v) : 0 }
+export const mailRecipients = (s: string) => s.split(/[;,\n]/).map(v => v.trim()).filter(Boolean)
+export const mailOk = (s: string) => {
+  const recipients = mailRecipients(s)
+  return (!s.trim() || recipients.length > 0) && recipients.every(v => /^\S+@\S+\.\S+$/.test(v))
+}
 
 export function people(n: number) {
   const d = n % 10, h = n % 100

@@ -30,4 +30,4 @@ export function Stepper({ label, value, onChange }: NumProps) {
 export function Field({ label, hint, ...p }: { label: string; hint?: string } & React.ComponentProps<'input'>) {
   return <label className="field">{label}<input autoComplete="off" {...p} />{hint && <small>{hint}</small>}</label>
 }
-export const mailOk = (s: string) => /^\S+@\S+\.\S+$/.test(s)
+export { mailOk, mailRecipients } from './logic'

@@ -3,7 +3,7 @@ import { backup, canShare, download } from '../files'
 import { COLS, LABEL, missingDays, monthName, show, totals, ymOf, zl } from '../logic'
 import { go } from '../nav'
 import { ratesFor, useDb } from '../store'
-import { Header, mailOk } from '../ui'
+import { Header, mailOk, mailRecipients } from '../ui'
 import { buildXlsx, xlsxName } from '../xlsx'
 
 const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -15,7 +15,7 @@ export function SummaryScreen({ ym }: { ym: string }) {
   const badGroups = Object.keys(days).map(Number).filter(d => days[d].groups?.some(g => !g.amount || !g.people))
   const noRate = COLS.filter(c => t.count[c] && !rates[c])
   const empty = !Object.keys(days).length
-  const blocked = empty || !!badGroups.length || !!noRate.length || !name || !mailOk(email)
+  const blocked = empty || !!badGroups.length || !!noRate.length || !name
   const openDay = (d: number) => go({ s: 'day', ym, d }), openSettings = () => go({ s: 'settings', ym })
 
   function generate() {
@@ -26,15 +26,22 @@ export function SummaryScreen({ ym }: { ym: string }) {
   }
 
   if (file) {
-    const mail = `mailto:${encodeURIComponent(email).replace('%40', '@')}?subject=${encodeURIComponent(`Ewidencja godzin – ${monthName(ym)}`)}`
+    const recipients = mailRecipients(email)
+    const mail = `mailto:${recipients.join(',')}?subject=${encodeURIComponent(`Ewidencja godzin – ${monthName(ym)}`)}`
       + `&body=${encodeURIComponent(`Dzień dobry,\r\n\r\nw załączniku przesyłam ewidencję godzin za ${monthName(ym)}.\r\n\r\nPozdrawiam\r\n${name}`)}`
+    const emailReady = !!recipients.length && mailOk(email)
     return (
       <>
         <Header title="Excel gotowy" />
         <main>
           <p>Zapisano w folderze Pobrane:<br /><b>{file.name}</b></p>
-          <ol><li>Otwórz pocztę. Adres, temat i treść będą już wpisane.</li><li>Dołącz plik spinaczem i wyślij.</li></ol>
-          <a className="primary wide" href={mail}>Otwórz pocztę</a>
+          <ol><li>Otwórz pocztę. Temat i treść będą już wpisane.</li><li>Dołącz plik spinaczem i wyślij ze swojego konta.</li></ol>
+          {emailReady
+            ? <a className="primary wide" href={mail}>Otwórz pocztę</a>
+            : <>
+              <p>Nie dodano poprawnych adresów odbiorców.</p>
+              <button className="primary wide" onClick={openSettings}>Podaj adresy e-mail</button>
+            </>}
           {/* Chrome nie udostępnia dziś plików .xlsx; przycisk pojawi się tam, gdzie to możliwe */}
           {canShare(file) && <button className="second wide" onClick={() => navigator.share({ files: [file] }).catch(() => {})}>Udostępnij plik</button>}
           <button className="second wide" onClick={() => download(file)}>Pobierz jeszcze raz</button>
@@ -56,13 +63,12 @@ export function SummaryScreen({ ym }: { ym: string }) {
             {t.classes > 0 && <div className="line"><span>Zajęcia grupowe<small>liczba zajęć: {t.classes}</small></span><b>{zl(t.groups)}</b></div>}
           </div>
         )}
-        {(badGroups.length > 0 || noRate.length > 0 || !name || !mailOk(email)) && <>
+        {(badGroups.length > 0 || noRate.length > 0 || !name) && <>
           <h2 className="error">Do uzupełnienia</h2>
           <div className="chips">
             {badGroups.map(d => <button key={d} onClick={() => openDay(d)}>Dzień {d}: osoby i kwota zajęć</button>)}
             {noRate.map(c => <button key={c} onClick={openSettings}>Stawka: {LABEL[c]}</button>)}
             {!name && <button onClick={openSettings}>Imię i nazwisko</button>}
-            {!mailOk(email) && <button onClick={openSettings}>Adres e-mail</button>}
           </div>
         </>}
         {missing.length > 0 && !empty && <>
