@@ -17,6 +17,10 @@ export function DayScreen({ ym, d }: { ym: string; d: number }) {
     setDay(ym, d, next)
   }
   function undo() { lastText.current = ''; setDay(ym, d, past[past.length - 1]); setPast(p => p.slice(0, -1)) }
+  function toggleNotWorking() {
+    if (day.notWorking) change({ ...day, notWorking: undefined }, 'notWorking')
+    else change({ notWorking: true, note: day.note }, 'notWorking')
+  }
 
   function setGroup(i: number, g: Partial<Group>, field: string) { change({ ...day, groups: groups.map((o, k) => (k === i ? { ...o, ...g } : o)) }, field + i) }
   const setName = (i: number, name: string) => { setGroup(i, { name }, 'name'); if (name.trim()) update({ group: name.trim() }) }
@@ -31,6 +35,11 @@ export function DayScreen({ ym, d }: { ym: string; d: number }) {
         <button className="text" onClick={undo} disabled={!past.length}>Cofnij</button>
       </Header>
       <main className="with-footer">
+        <button className={day.notWorking ? 'second wide' : 'second wide'}
+          aria-pressed={!!day.notWorking} onClick={toggleNotWorking}>
+          {day.notWorking ? '✓ Nie pracowałem' : 'Nie pracowałem'}
+        </button>
+        {day.notWorking ? <p className="hint">Ten dzień nie będzie traktowany jako dzień roboczy bez wpisu.</p> : <>
         <div className="card">
           {order.map(c => (
             <div className="line" key={c}>
@@ -57,6 +66,7 @@ export function DayScreen({ ym, d }: { ym: string; d: number }) {
         <div className="chips">{['L4', 'Urlop'].map(t => <button key={t} onClick={() => change({ ...day, note: t })}>{t}</button>)}</div>
         <p className="hint">Trafią do Excela, razem z liczbą zajęć i osób. Nie wpisuj tu danych pacjentów.</p>
         {!isEmpty(day) && <button className="text warn" onClick={() => change({})}>Wyczyść cały dzień</button>}
+        </>}
       </main>
       <footer>
         <div className="between"><span>Ten dzień</span><b className="big">{zl(sum)}</b></div>

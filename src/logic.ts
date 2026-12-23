@@ -3,7 +3,7 @@ export const COLS = ['B', 'C', 'D', 'E', 'F', 'H'] as const
 export type Col = (typeof COLS)[number]
 export type Rates = Record<Col, number>
 export interface Group { name: string; people: number; amount: number }
-export type Day = Partial<Record<Col, number>> & { groups?: Group[]; note?: string }
+export type Day = Partial<Record<Col, number>> & { groups?: Group[]; note?: string; notWorking?: boolean }
 export type Days = Record<string, Day>
 
 export const LABEL: Record<Col, string> = {
@@ -50,7 +50,7 @@ export function missingDays(ym: string, days: Days, now = new Date()): number[] 
     .filter(d => weekday(ym, d) % 6 && !free.has(`${pad(m)}-${pad(d)}`) && isEmpty(days[d]))
 }
 
-export const isEmpty = (d?: Day) => !d || (!COLS.some(c => d[c]) && !d.groups?.length && !d.note?.trim())
+export const isEmpty = (d?: Day) => !d || (!COLS.some(c => d[c]) && !d.groups?.length && !d.note?.trim() && !d.notWorking)
 
 // ---- teksty ----
 export const zl = (n: number) => n.toLocaleString('pl-PL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' zł'

@@ -18,6 +18,10 @@ describe('zapis i kopia', () => {
     const db = S.parseDb(JSON.stringify({ ...S.emptyDb(), days: { '2026-02': { 30: { B: 1 }, 1: { B: 'x', C: -1, note: 5 }, 2: { H: 2, B: 1e20 } }, zly: { 1: { B: 1 } } } }))
     expect(db.days).toEqual({ '2026-02': { 2: { H: 2 } } })
   })
+  it('zachowuje oznaczenie dnia bez pracy', () => {
+    const db = S.parseDb(JSON.stringify({ ...S.emptyDb(), days: { '2026-12': { 3: { notWorking: true } } } }))
+    expect(db.days['2026-12']?.[3]).toEqual({ notWorking: true })
+  })
   it('stosuje stawki od wybranego miesiąca', () => {
     const r = (B: number) => ({ B, C: 0, D: 0, E: 0, F: 0, H: 0 })
     const db = { ...S.emptyDb(), rates: { '0000-00': r(1), '2026-05': r(2) } }

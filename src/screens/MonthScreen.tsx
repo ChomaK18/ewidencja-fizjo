@@ -43,5 +43,6 @@ export function MonthScreen({ ym }: { ym: string }) {
 
 function describe(day?: Day) {
   if (!day) return ''
+  if (day.notWorking) return 'Nie pracowałem'
   return [...COLS.filter(c => day[c]).map(c => `${show(day[c])}× ${LABEL[c]}`), notes(day)].filter(Boolean).join(', ')
 }

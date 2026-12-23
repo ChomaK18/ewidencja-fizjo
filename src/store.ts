@@ -37,6 +37,7 @@ export function parseDb(text: string): DB {
     for (const [d, v] of Object.entries(obj(month))) {
       if (!/^[1-9]\d?$/.test(d) || Number(d) > lastDay(ym)) continue
       const src = obj(v), day: Day = {}
+      if (src.notWorking === true) day.notWorking = true
       for (const c of COLS) if (n(src[c])) day[c] = n(src[c])
       if (Array.isArray(src.groups) && src.groups.length) day.groups = src.groups.map(g => ({ name: s(obj(g).name), people: Math.round(n(obj(g).people)), amount: n(obj(g).amount) }))
       if (s(src.note)) day.note = s(src.note)

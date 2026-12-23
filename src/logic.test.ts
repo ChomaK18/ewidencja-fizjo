@@ -35,6 +35,7 @@ describe('kalendarz', () => {
   })
   it('wskazuje dni robocze bez wpisu tylko do dziś', () => {
     expect(missingDays('2026-11', { 2: { B: 1 }, 3: { note: 'L4' } }, new Date(2026, 10, 12))).toEqual([4, 5, 6, 9, 10, 12])
+    expect(missingDays('2026-11', { 2: { B: 1 }, 4: { notWorking: true } }, new Date(2026, 10, 12))).not.toContain(4)
     expect(missingDays('2026-12', {}, new Date(2026, 10, 12))).toEqual([])
     expect(missingDays('2026-10', {}, new Date(2026, 10, 12))).toHaveLength(22)
   })
