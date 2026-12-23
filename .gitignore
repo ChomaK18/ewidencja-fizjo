@@ -1,5 +1,6 @@
 node_modules/
 dist/
 .claude/
+.github/skills/
 *.xlsx
 ewidencja-kopia*
